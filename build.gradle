@@ -1,0 +1,39 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.works7.app'
+    compileSdk 37
+
+    defaultConfig {
+        applicationId 'com.works7.app'
+        minSdk 21
+        targetSdk 37
+        versionCode 19
+        versionName '8.8.1'
+    }
+
+    // fixed key: every new build installs OVER the previous one (keeps your projects)
+    signingConfigs {
+        debug {
+            storeFile file('works7-debug.keystore')
+            storePassword 'works7pass'
+            keyAlias 'works7'
+            keyPassword 'works7pass'
+            storeType 'pkcs12'
+        }
+    }
+
+    buildTypes {
+        release { minifyEnabled false }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.11.0'
+}
